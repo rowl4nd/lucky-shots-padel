@@ -23,14 +23,20 @@ const SITE = {
 };
 
 /* founding membership offer: shown in every sign-up block and on the members page.
-   Only the number of places is public for now. The perks and price are kept OUT
-   of this repo (it is public) until the planning-approved change over; they are
-   in the decision-day note in the Claude project. With perks empty, the offer
-   card says the details go to the list first. */
+   On sale from 14 Dec 2026 through a Stripe payment link capped at 50 payments.
+   buyUrl: the Stripe link. Empty it to hide every "Become a founder" button
+   (for example once all 50 have gone), and the offer card falls back to the teaser. */
 const FOUNDING = {
   spots: 50,
-  price: "",   // added on decision day
-  perks: []    // added on decision day
+  price: "£250, one payment. A full year of the Daytime Club, worth £360.",
+  perks: [
+    "Your 12 months start the day we open",
+    "50% off your share of the court, weekdays 10:00 to 16:00",
+    "10% off your share at all other times, and at the bar, shop and events",
+    "A numbered founders' t-shirt and your name on the founders' board",
+    "An invite to the founders' opening night"
+  ],
+  buyUrl: "https://buy.stripe.com/28EaEXd0X7SKdLu38U2Ji00"
 };
 
 /* build progress shown on the home and about pages.
@@ -122,16 +128,20 @@ const INTERESTS = [
 function offerHTML(withLink){
   const perks = FOUNDING.perks.map((p, i) =>
     `<li><span class="count">0${i + 1}</span><span>${esc(p)}</span></li>`).join("");
-  const price = FOUNDING.price ? `<p class="offer-price">${esc(FOUNDING.price)} for founding members.</p>` : "";
+  const onSale = Boolean(FOUNDING.buyUrl && FOUNDING.perks.length);
+  const price = onSale && FOUNDING.price ? `<p class="offer-price">${esc(FOUNDING.price)}</p>` : "";
+  const buy = onSale
+    ? `<div class="offer-buy"><a class="btn btn-yellow" href="${esc(FOUNDING.buyUrl)}">Become a founder</a></div>` : "";
   const link = withLink && currentFile() !== "members.html"
-    ? `<a class="offer-more" href="members.html">How founding membership works</a>` : "";
+    ? `<a class="offer-more" href="members.html#founding">${onSale ? "Full founding details" : "How founding membership works"}</a>` : "";
   return `
     <div class="offer">
       <span class="eyebrow">Founding membership</span>
       <span class="rule"></span>
       <p class="offer-title"><span class="script">Only</span>${FOUNDING.spots}.</p>
       ${price}
-      ${FOUNDING.perks.length ? `<ul class="offer-perks">${perks}</ul>` : `<p class="offer-teaser">The founding offer goes to the list first. Join to hear it before anyone else.</p>`}
+      ${onSale ? `<ul class="offer-perks">${perks}</ul>` : `<p class="offer-teaser">The founding offer goes to the list first. Join to hear it before anyone else.</p>`}
+      ${buy}
       ${link}
     </div>`;
 }
@@ -140,7 +150,7 @@ class SiteJoin extends HTMLElement {
   connectedCallback(){
     const script  = this.getAttribute("script")  || "Be first";
     const heading = this.getAttribute("heading") || "through the doors.";
-    const text    = this.getAttribute("text")    || `Founding membership opens to the list before anyone else. Join for first access, build updates and opening news. No spam, just the milestones that matter.`;
+    const text    = this.getAttribute("text")    || `Join the list for build updates, opening news and first access to booking. No spam, just the milestones that matter.`;
     const uid = "join-" + Math.random().toString(36).slice(2, 7);
     const pills = INTERESTS.map(i =>
       `<label class="pill"><input type="checkbox" name="interests" value="${i.value}" /><span>${i.label}</span></label>`).join("");
@@ -334,14 +344,16 @@ function initPlanner(){
 }
 
 /* ------------------------------------------------------------
-   Sticky "Join the list" button on phones
+   Sticky button on phones: founding membership while it's on sale,
+   otherwise "Join the list". Both scroll to the #join block.
    ------------------------------------------------------------ */
 function initStickyCta(){
   const join = document.getElementById("join");
   if (!join) return;
   const bar = document.createElement("div");
   bar.className = "sticky-cta";
-  bar.innerHTML = `<a class="btn btn-yellow" href="#join">Join the founding members list</a>`;
+  const label = FOUNDING.buyUrl ? `Founding membership: only ${FOUNDING.spots}` : "Join the founding members list";
+  bar.innerHTML = `<a class="btn btn-yellow" href="#join">${label}</a>`;
   document.body.appendChild(bar);
   let joinVisible = false;
   const update = () => bar.classList.toggle("show", window.scrollY > window.innerHeight * .6 && !joinVisible);
