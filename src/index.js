@@ -633,15 +633,16 @@ ${paragraphs.map(para).join('')}
 function welcomeHtml(unsubUrl, firstName = '') {
   return emailShell({
     title: 'Thanks for your interest in Lucky Shots Padel',
-    preheader: 'We can&rsquo;t wait to meet you. Here&rsquo;s what happens next.',
+    preheader: 'We can&rsquo;t wait to meet you. Founding membership is on sale now, and there are only 50.',
     eyebrow: 'Thank you for your interest',
     headlineTop: 'You&rsquo;re on the',
     subhead: firstName ? `We can&rsquo;t wait to meet you, ${escapeHtml(firstName)}.` : 'We can&rsquo;t wait to meet you.',
     paragraphs: [
-      'In the meantime, we&rsquo;ll send you updates on our build progress, our opening dates, and founding membership offers.',
+      '<strong style="font-weight:600;">Founding membership is on sale now.</strong> There are only 50 places: a full year of the Daytime Club, worth &pound;360, for a one-off &pound;250, plus founders-only extras. Your 12 months start the day we open.',
+      `We&rsquo;ll also send you updates on our build progress and our opening date. You can follow along on <a href="https://www.instagram.com/luckyshotspadel" style="color:${GREEN};font-weight:600;text-decoration:underline;">Instagram</a> and <a href="https://www.facebook.com/people/Lucky-Shots-Padel/61590631137982/" style="color:${GREEN};font-weight:600;text-decoration:underline;">Facebook</a> too.`,
     ],
     closing: 'Stay tuned&hellip;',
-    button: { label: 'Follow us on Instagram', href: 'https://www.instagram.com/luckyshotspadel' },
+    button: { label: 'See founding membership', href: `${SITE}/founders` },
     footerLines: `You&rsquo;re receiving this because you signed up on our website.
       <a href="${unsubUrl}" style="color:${YELLOW};text-decoration:underline;">Unsubscribe</a>`,
   });
@@ -652,7 +653,11 @@ function welcomeText(unsubUrl, firstName = '') {
 
 We can't wait to meet you${firstName ? ', ' + firstName : ''}.
 
-In the meantime, we'll send you updates on our build progress, our opening dates, and founding membership offers.
+Founding membership is on sale now. There are only 50 places: a full year of the Daytime Club, worth £360, for a one-off £250, plus founders-only extras. Your 12 months start the day we open.
+
+See founding membership: ${SITE}/founders
+
+We'll also send you updates on our build progress and our opening date. Follow along on Instagram (https://www.instagram.com/luckyshotspadel) and Facebook (https://www.facebook.com/people/Lucky-Shots-Padel/61590631137982/).
 
 Stay tuned...
 
