@@ -40,7 +40,7 @@ const PROGRESS = [
   { title: "Planning",   status: "done", note: "Approved." },
   { title: "The courts", status: "done", note: "Ordered." },
   { title: "The build",  status: "now",  note: "Underway: courts, bar and clubhouse fit-out." },
-  { title: "Opening",    status: "next", note: "Early 2027. List first." }
+  { title: "Opening",    status: "next", note: "Early 2027." }
 ];
 
 /* nav definition: order shown in header and footer */
