@@ -18,7 +18,7 @@ const SITE = {
   // "live" (open). "approved" shows the address and Get directions.
   stage:     "approved",
 
-  address:   "Mochdre Commerce Parc, Colwyn Bay",
+  address:   "Mochdre Commerce Parc, Colwyn Bay, Conwy",
   mapsQuery: "Lucky Shots Padel, Unit 1A, Mochdre Commerce Parc, Mochdre, Colwyn Bay LL28 5HX"
 };
 
@@ -38,8 +38,8 @@ const FOUNDING = {
 const PROGRESS = [
   { title: "The venue",  status: "done", note: "Found, measured and agreed." },
   { title: "Planning",   status: "done", note: "Approved." },
-  { title: "The courts", status: "now",  note: "Ordered." },
-  { title: "The build",  status: "next", note: "Courts, bar and clubhouse fit-out." },
+  { title: "The courts", status: "done", note: "Ordered." },
+  { title: "The build",  status: "now",  note: "Underway: courts, bar and clubhouse fit-out." },
   { title: "Opening",    status: "next", note: "Early 2027. List first." }
 ];
 
