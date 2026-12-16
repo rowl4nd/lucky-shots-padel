@@ -19,7 +19,9 @@ const SITE = {
   stage:     "approved",
 
   address:   "Mochdre Commerce Parc, Colwyn Bay, Conwy",
-  mapsQuery: "Lucky Shots Padel, Unit 1A, Mochdre Commerce Parc, Mochdre, Colwyn Bay LL28 5HX"
+  mapsQuery: "Lucky Shots Padel, Unit 1A, Mochdre Commerce Parc, Mochdre, Colwyn Bay LL28 5HX",
+  // full postal address, shown in the footer once the stage is "approved"
+  postal:    "Unit 1A, Mochdre Commerce Parc, Colwyn Bay LL28 5HX"
 };
 
 /* founding membership offer: shown in every sign-up block and on the members page.
@@ -43,21 +45,24 @@ const PROGRESS = [
   { title: "Opening",    status: "next", note: "Early 2027." }
 ];
 
-/* nav definition: order shown in header and footer */
+/* nav definition: order shown in header and footer.
+   Clean URLs: the host serves /play from play.html and redirects play.html to /play,
+   so linking straight to /play saves a redirect and matches the canonical tags. */
 const NAV = [
-  { label: "Padel",   href: "play.html"    },
-  { label: "Social",  href: "social.html"  },
-  { label: "Academy", href: "academy.html" },
-  { label: "Events",  href: "events.html"  },
-  { label: "Members", href: "members.html" },
-  { label: "About",   href: "about.html"   },
+  { label: "Padel",   href: "/play"    },
+  { label: "Social",  href: "/social"  },
+  { label: "Academy", href: "/academy" },
+  { label: "Events",  href: "/events"  },
+  { label: "Members", href: "/members" },
+  { label: "About",   href: "/about"   },
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
+// current page as a clean path ("/", "/play"), whether reached as /play or /play.html
 function currentFile(){
-  const p = location.pathname.split("/").pop();
-  return (!p || p === "index.html") ? "index.html" : p;
+  const p = location.pathname.split("/").pop().replace(/\.html$/, "");
+  return (!p || p === "index") ? "/" : "/" + p;
 }
 
 /* ------------------------------------------------------------
@@ -74,7 +79,7 @@ class SiteHeader extends HTMLElement {
     this.innerHTML = `
       <header class="hdr">
         <div class="wrap hdr-row">
-          <a class="hdr-logo" href="index.html" aria-label="Lucky Shots Padel home"></a>
+          <a class="hdr-logo" href="/" aria-label="Lucky Shots Padel home"></a>
           <button class="hdr-burger" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
@@ -123,8 +128,8 @@ function offerHTML(withLink){
   const perks = FOUNDING.perks.map((p, i) =>
     `<li><span class="count">0${i + 1}</span><span>${esc(p)}</span></li>`).join("");
   const price = FOUNDING.price ? `<p class="offer-price">${esc(FOUNDING.price)} for founding members.</p>` : "";
-  const link = withLink && currentFile() !== "members.html"
-    ? `<a class="offer-more" href="members.html">How founding membership works</a>` : "";
+  const link = withLink && currentFile() !== "/members"
+    ? `<a class="offer-more" href="/members">How founding membership works</a>` : "";
   return `
     <div class="offer">
       <span class="eyebrow">Founding membership</span>
@@ -231,12 +236,14 @@ class SiteFooter extends HTMLElement {
   connectedCallback(){
     const navLinks = NAV.map(n => `<a href="${n.href}">${n.label}</a>`).join("");
     const year = new Date().getFullYear();
+    const findUs = SITE.stage !== "teaser" && SITE.postal
+      ? `<a href="https://maps.google.com/?q=${encodeURIComponent(SITE.mapsQuery || SITE.postal)}" target="_blank" rel="noopener">${esc(SITE.postal)}</a>` : "";
     this.innerHTML = `
       <footer class="ftr">
         <div class="wrap ftr-top">
           <div class="ftr-logo">
             <span class="ftr-logo-mark" role="img" aria-label="Lucky Shots Padel"></span>
-            <p>North Wales' padel destination. Four indoor courts, a proper social space and one club for all, opening ${SITE.opening}.</p>
+            <p>North Wales' padel destination. Four indoor courts, a proper social space and one club for all in ${SITE.town}, Conwy, opening ${SITE.opening}.</p>
             <span class="ftr-croeso" lang="cy">Croeso.</span>
           </div>
           <div>
@@ -246,7 +253,8 @@ class SiteFooter extends HTMLElement {
           <div>
             <h4>Stay in touch</h4>
             <nav class="ftr-links" aria-label="Contact">
-              <a href="index.html#join">Join the founding members list</a>
+              <a href="/#join">Join the founding members list</a>
+              ${findUs}
               <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram ${SITE.igHandle}</a>
               <a href="mailto:${SITE.email}">${SITE.email}</a>
             </nav>
