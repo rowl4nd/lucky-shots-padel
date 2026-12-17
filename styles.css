@@ -534,12 +534,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 .week-label{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-top:clamp(2.5rem,5vw,4rem); font-weight:600; color:var(--offwhite); }
 .week-label + .week{ margin-top:1.2rem; }
 
-/* ---------- SEO: keyword line inside each page's h1, and the FAQ ---------- */
-.h1-kicker{
-  display:block; margin-top:1.3rem; font-family:var(--f-display); font-weight:normal;
-  font-size:clamp(.82rem,1.1vw,.95rem); line-height:1.5; letter-spacing:.24em; text-transform:uppercase;
-}
-.hero .h1-kicker, .page-hero .h1-kicker{ color:var(--yellow); }
+/* ---------- FAQ (Padel page) ---------- */
 .faq{ margin-top:clamp(2rem,4vw,3rem); border-top:2px solid currentColor; max-width:62rem; }
 .faq details{ border-bottom:1px solid rgba(0,40,19,.18); }
 .faq summary{
