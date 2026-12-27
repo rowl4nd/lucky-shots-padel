@@ -11,6 +11,7 @@ const SITE = {
   email:     "padel@luckyshots.co.uk",
   instagram: "https://instagram.com/luckyshotspadel",
   igHandle:  "@luckyshotspadel",
+  facebook:  "https://www.facebook.com/people/Lucky-Shots-Padel/61590631137982/",
   opening:   "early 2027",
   town:      "Colwyn Bay",
 
@@ -18,14 +19,17 @@ const SITE = {
   // "live" (open). "approved" shows the address and Get directions.
   stage:     "approved",
 
-  address:   "Mochdre Commerce Park, Colwyn Bay",
-  mapsQuery: "Unit 1A Mochdre Commerce Park, Colwyn Bay"
+  address:   "Mochdre Commerce Parc, Colwyn Bay, Conwy",
+  mapsQuery: "Lucky Shots Padel, Unit 1A, Mochdre Commerce Parc, Mochdre, Colwyn Bay LL28 5HX",
+  // full postal address, shown in the footer once the stage is "approved"
+  postal:    "Unit 1A, Mochdre Commerce Parc, Colwyn Bay LL28 5HX"
 };
 
 /* founding membership offer: shown in every sign-up block and on the members page.
    On sale from 14 Dec 2026 through a Stripe payment link capped at 50 payments.
-   buyUrl: the Stripe link. Empty it to hide every "Become a founder" button
-   (for example once all 50 have gone), and the offer card falls back to the teaser. */
+   buyUrl: the Stripe link. Empty it (for example once all 50 have gone) and the
+   offer card on every page falls back to the teaser. The home hero, the members
+   page and the founders page have their own wording and buttons: change those too. */
 const FOUNDING = {
   spots: 50,
   price: "£250, one payment. A full year of the Daytime Club, worth £360.",
@@ -44,26 +48,29 @@ const FOUNDING = {
 const PROGRESS = [
   { title: "The venue",  status: "done", note: "Found, measured and agreed." },
   { title: "Planning",   status: "done", note: "Approved." },
-  { title: "The courts", status: "now",  note: "Ordered." },
-  { title: "The build",  status: "next", note: "Courts, bar and clubhouse fit-out." },
-  { title: "Opening",    status: "next", note: "Early 2027. List first." }
+  { title: "The courts", status: "done", note: "Ordered." },
+  { title: "The build",  status: "now",  note: "Underway: courts, bar and clubhouse fit-out." },
+  { title: "Opening",    status: "next", note: "Early 2027." }
 ];
 
-/* nav definition: order shown in header and footer */
+/* nav definition: order shown in header and footer.
+   Clean URLs: the host serves /play from play.html and redirects play.html to /play,
+   so linking straight to /play saves a redirect and matches the canonical tags. */
 const NAV = [
-  { label: "Padel",   href: "play.html"    },
-  { label: "Social",  href: "social.html"  },
-  { label: "Academy", href: "academy.html" },
-  { label: "Events",  href: "events.html"  },
-  { label: "Members", href: "members.html" },
-  { label: "About",   href: "about.html"   },
+  { label: "Padel",   href: "/play"    },
+  { label: "Social",  href: "/social"  },
+  { label: "Academy", href: "/academy" },
+  { label: "Events",  href: "/events"  },
+  { label: "Members", href: "/members" },
+  { label: "About",   href: "/about"   },
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
+// current page as a clean path ("/", "/play"), whether reached as /play or /play.html
 function currentFile(){
-  const p = location.pathname.split("/").pop();
-  return (!p || p === "index.html") ? "index.html" : p;
+  const p = location.pathname.split("/").pop().replace(/\.html$/, "");
+  return (!p || p === "index") ? "/" : "/" + p;
 }
 
 /* ------------------------------------------------------------
@@ -72,6 +79,8 @@ function currentFile(){
 class SiteHeader extends HTMLElement {
   connectedCallback(){
     const here = currentFile();
+    // pages without a sign-up block (founders, unsubscribe) send people to the home page one
+    const joinHref = document.querySelector("site-join") ? "#join" : "/#join";
     const links = NAV.map(n => {
       const active = n.href === here ? ' aria-current="page"' : '';
       return `<a href="${n.href}"${active}>${n.label}</a>`;
@@ -80,7 +89,7 @@ class SiteHeader extends HTMLElement {
     this.innerHTML = `
       <header class="hdr">
         <div class="wrap hdr-row">
-          <a class="hdr-logo" href="index.html" aria-label="Lucky Shots Padel home"></a>
+          <a class="hdr-logo" href="/" aria-label="Lucky Shots Padel home"></a>
           <button class="hdr-burger" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
@@ -88,7 +97,7 @@ class SiteHeader extends HTMLElement {
           </button>
           <nav class="hdr-nav" id="primary-nav" aria-label="Primary">
             ${links}
-            <a class="hdr-cta" href="#join">Join the list</a>
+            <a class="hdr-cta" href="${joinHref}">Join the list</a>
           </nav>
         </div>
       </header>`;
@@ -132,8 +141,8 @@ function offerHTML(withLink){
   const price = onSale && FOUNDING.price ? `<p class="offer-price">${esc(FOUNDING.price)}</p>` : "";
   const buy = onSale
     ? `<div class="offer-buy"><a class="btn btn-yellow" href="${esc(FOUNDING.buyUrl)}">Become a founder</a></div>` : "";
-  const link = withLink && currentFile() !== "members.html"
-    ? `<a class="offer-more" href="members.html#founding">${onSale ? "Full founding details" : "How founding membership works"}</a>` : "";
+  const link = withLink && currentFile() !== "/members"
+    ? `<a class="offer-more" href="/members#founding">${onSale ? "Full founding details" : "How founding membership works"}</a>` : "";
   return `
     <div class="offer">
       <span class="eyebrow">Founding membership</span>
@@ -241,12 +250,14 @@ class SiteFooter extends HTMLElement {
   connectedCallback(){
     const navLinks = NAV.map(n => `<a href="${n.href}">${n.label}</a>`).join("");
     const year = new Date().getFullYear();
+    const findUs = SITE.stage !== "teaser" && SITE.postal
+      ? `<a href="https://maps.google.com/?q=${encodeURIComponent(SITE.mapsQuery || SITE.postal)}" target="_blank" rel="noopener">${esc(SITE.postal)}</a>` : "";
     this.innerHTML = `
       <footer class="ftr">
         <div class="wrap ftr-top">
           <div class="ftr-logo">
             <span class="ftr-logo-mark" role="img" aria-label="Lucky Shots Padel"></span>
-            <p>North Wales' padel destination. Four indoor courts, a proper social space and one club for all, opening ${SITE.opening}.</p>
+            <p>North Wales' padel destination. Four indoor courts, a proper social space and one club for all in ${SITE.town}, Conwy, opening ${SITE.opening}.</p>
             <span class="ftr-croeso" lang="cy">Croeso.</span>
           </div>
           <div>
@@ -256,20 +267,29 @@ class SiteFooter extends HTMLElement {
           <div>
             <h4>Stay in touch</h4>
             <nav class="ftr-links" aria-label="Contact">
-              <a href="index.html#join">Join the founding members list</a>
+              <a href="/#join">Join the founding members list</a>
+              ${findUs}
               <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram ${SITE.igHandle}</a>
+              <a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a>
               <a href="mailto:${SITE.email}">${SITE.email}</a>
             </nav>
           </div>
         </div>
         <div class="wrap ftr-bottom">
-          <span>&copy; ${year} Lucky Shots Padel · NW Sports Ventures Ltd</span>
+          <span>&copy; ${year} Lucky Shots Padel</span>
+          <div class="ftr-social">
+          <a class="ig" href="${SITE.facebook}" target="_blank" rel="noopener" aria-label="Lucky Shots Padel on Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>Facebook
+          </a>
           <a class="ig" href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="3" width="18" height="18" rx="5"/>
               <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
             </svg>${SITE.igHandle}
           </a>
+          </div>
         </div>
       </footer>`;
   }
