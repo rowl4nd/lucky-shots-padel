@@ -439,6 +439,16 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 @media (max-width:760px){ .dayline{ grid-template-columns:1fr 1fr; } }
 @media (max-width:460px){ .dayline{ grid-template-columns:1fr; } }
 
+/* book: Playtomic calendar. It scrolls inside its own box, and shows a list instead of a
+   grid when narrow, so phones get more height. */
+.page-hero-short{ padding-block:clamp(3.5rem,7vw,5.5rem) clamp(2.5rem,5vw,4rem); }
+.booking-frame{ margin-top:clamp(1.8rem,3.5vw,2.8rem); border:2px solid var(--ink); border-radius:var(--radius); overflow:hidden; background:var(--white); }
+.booking-frame iframe{ display:block; width:100%; height:560px; border:0; }
+.booking-frame.is-link, .booking-frame noscript{ padding:clamp(2rem,5vw,3.5rem); }
+.booking-frame.is-link{ display:flex; flex-direction:column; align-items:center; gap:1.4rem; text-align:center; font-size:1.15rem; }
+.booking-frame noscript{ display:block; }
+@media (max-width:820px){ .booking-frame iframe{ height:640px; } }
+
 /* events: plan your event */
 .planner{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(2rem,5vw,5rem); align-items:start; }
 @media (max-width:860px){ .planner{ grid-template-columns:1fr; } }

@@ -2,8 +2,8 @@
    LUCKY SHOTS PADEL: shared components and behaviour
    Loaded by every page (<script defer src="components.js"></script>)
 
-   Everything you are likely to edit lives in the four blocks below:
-   SITE, FOUNDING, PROGRESS and NAV.
+   Everything you are likely to edit lives in the five blocks below:
+   SITE, BOOKING, FOUNDING, PROGRESS and NAV.
    ============================================================ */
 
 /* contact, social and stage (edit here, applies everywhere) */
@@ -23,6 +23,14 @@ const SITE = {
   mapsQuery: "Lucky Shots Padel, Unit 1A, Mochdre Commerce Parc, Mochdre, Colwyn Bay LL28 5HX",
   // full postal address, shown in the footer once the stage is "approved"
   postal:    "Unit 1A, Mochdre Commerce Parc, Colwyn Bay LL28 5HX"
+};
+
+/* Playtomic booking. The calendar on /book is Playtomic's embed, which only loads on
+   the exact website saved in Playtomic Manager (Settings > Venue > Basics). */
+const BOOKING = {
+  host:  "luckyshots.co.uk",
+  club:  "https://playtomic.com/clubs/lucky-shots-padel",
+  embed: "https://playtomic.com/clubs/lucky-shots-padel/embed"
 };
 
 /* founding membership offer: shown in every sign-up block and on the members page.
@@ -72,8 +80,6 @@ function currentFile(){
 class SiteHeader extends HTMLElement {
   connectedCallback(){
     const here = currentFile();
-    // pages without a sign-up block (founders, unsubscribe) send people to the home page one
-    const joinHref = document.querySelector("site-join") ? "#join" : "/#join";
     const links = NAV.map(n => {
       const active = n.href === here ? ' aria-current="page"' : '';
       return `<a href="${n.href}"${active}>${n.label}</a>`;
@@ -90,7 +96,7 @@ class SiteHeader extends HTMLElement {
           </button>
           <nav class="hdr-nav" id="primary-nav" aria-label="Primary">
             ${links}
-            <a class="hdr-cta" href="${joinHref}">Join the list</a>
+            <a class="hdr-cta" href="/book">Book a court</a>
           </nav>
         </div>
       </header>`;
@@ -353,14 +359,35 @@ function initPlanner(){
 }
 
 /* ------------------------------------------------------------
-   Sticky "Join the list" button on phones
+   Book page: Playtomic's booking calendar
+   Playtomic refuses to load on any other address (previews, www), so
+   those get a link instead of an empty box.
+   ------------------------------------------------------------ */
+function initBooking(){
+  const box = document.querySelector("[data-booking]");
+  if (!box) return;
+  if (location.hostname !== BOOKING.host){
+    box.classList.add("is-link");
+    box.innerHTML = `<p>See live court times and book on Playtomic.</p>
+      <a class="btn btn-ink" href="${BOOKING.club}" target="_blank" rel="noopener">See court times</a>`;
+    return;
+  }
+  const frame = document.createElement("iframe");
+  frame.src = BOOKING.embed;
+  frame.title = "Court times and booking, by Playtomic";
+  box.replaceChildren(frame);
+}
+
+/* ------------------------------------------------------------
+   Sticky "Book a court" button on phones
+   (hidden while the sign-up block is on screen)
    ------------------------------------------------------------ */
 function initStickyCta(){
   const join = document.getElementById("join");
   if (!join) return;
   const bar = document.createElement("div");
   bar.className = "sticky-cta";
-  bar.innerHTML = `<a class="btn btn-yellow" href="#join">Join the founding members list</a>`;
+  bar.innerHTML = `<a class="btn btn-yellow" href="/book">Book a court</a>`;
   document.body.appendChild(bar);
   let joinVisible = false;
   const update = () => bar.classList.toggle("show", window.scrollY > window.innerHeight * .6 && !joinVisible);
@@ -394,6 +421,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initPlanner();
+  initBooking();
   initStickyCta();
   if (document.readyState === "complete") loadHeroVideos();
   else window.addEventListener("load", loadHeroVideos, { once: true });
