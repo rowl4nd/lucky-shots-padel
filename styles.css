@@ -495,9 +495,26 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 /* ============================================================
    FOOTER
    ============================================================ */
-.ftr{ background:var(--turf); color:var(--offwhite); --line-dark:rgba(253,250,241,.28); }
-.ftr-top{ display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:2.5rem; padding-block:clamp(3.5rem,7vw,5.5rem) 3rem; }
-@media (max-width:780px){ .ftr-top{ grid-template-columns:1fr; gap:2.4rem; } }
+/* the footer is a piece of court: turf texture with a painted service line and
+   centre line meeting in a T. The lines sit in the gaps, never behind text. */
+.ftr{ position:relative; overflow:hidden; background:var(--turf) url("assets/turf.webp") 0 0/320px 320px; color:var(--offwhite); --court-line:6px; --court-gap:clamp(3.5rem,6vw,6rem); }
+.ftr-top > div{ position:relative; }
+.ftr-top > div:nth-child(2)::before, .ftr-bottom::before, .ftr-logo::after{ content:""; position:absolute; background:var(--offwhite); pointer-events:none; }
+.ftr-top > div:nth-child(2)::before{ /* centre line, running just past the service line as on a real court */
+  width:var(--court-line); left:calc(var(--court-gap) / -2 - var(--court-line) / 2); top:-6rem; bottom:calc(-3.5rem - var(--court-line) - 14px);
+}
+.ftr-bottom::before{ height:var(--court-line); top:0; left:50%; width:100vw; transform:translateX(-50%); } /* service line */
+.ftr-logo::after{ display:none; }
+.ftr-top{ display:grid; grid-template-columns:1.3fr .8fr 1.2fr; gap:var(--court-gap); padding-block:clamp(3.5rem,7vw,5.5rem) 3.5rem; }
+@media (max-width:780px){
+  .ftr{ --court-line:5px; --court-gap:2.6rem; }
+  .ftr-top{ grid-template-columns:auto minmax(0,1fr); row-gap:5rem; padding-bottom:3rem; }
+  .ftr-logo{ grid-column:1 / -1; }
+  .ftr-logo::after{ display:block; height:var(--court-line); width:100vw; left:50%; transform:translateX(-50%); bottom:-2.5rem; } /* service line */
+  .ftr-top > div:nth-child(2)::before{ left:auto; right:calc(var(--court-gap) / -2 - var(--court-line) / 2); top:calc(-2.5rem - var(--court-line) - 10px); bottom:-3rem; }
+  .ftr-links a{ overflow-wrap:anywhere; }
+}
+@media (max-width:360px){ .ftr-links a{ font-size:.94rem; } }
 .ftr-logo-mark{
   display:block; width:200px; aspect-ratio:582/272; margin-bottom:1.4rem; background:var(--offwhite);
   -webkit-mask:url("assets/lucky_shots_cream.svg") left center/contain no-repeat; mask:url("assets/lucky_shots_cream.svg") left center/contain no-repeat;
@@ -508,7 +525,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 .ftr-links{ display:flex; flex-direction:column; gap:.7rem; }
 .ftr-links a{ color:var(--offwhite); width:fit-content; transition:color .2s var(--ease); }
 .ftr-links a:hover{ text-decoration:underline; text-underline-offset:4px; }
-.ftr-bottom{ border-top:1px solid var(--line-dark); padding-block:1.5rem 2rem; display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; justify-content:space-between; font-size:.9rem; color:var(--offwhite); }
+.ftr-bottom{ position:relative; padding-block:2.2rem 2rem; display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; justify-content:space-between; font-size:.9rem; color:var(--offwhite); }
 .ftr-bottom .ig{ display:inline-flex; align-items:center; gap:.5rem; color:var(--offwhite); }
 .ftr-bottom .ig svg{ width:18px; height:18px; }
 @media (max-width:900px){ .ftr{ padding-bottom:5rem; } } /* room for the sticky button */
