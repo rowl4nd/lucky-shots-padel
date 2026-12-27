@@ -11,6 +11,7 @@ const SITE = {
   email:     "padel@luckyshots.co.uk",
   instagram: "https://instagram.com/luckyshotspadel",
   igHandle:  "@luckyshotspadel",
+  facebook:  "https://www.facebook.com/people/Lucky-Shots-Padel/61590631137982/",
   opening:   "early 2027",
   town:      "Colwyn Bay",
 
@@ -71,6 +72,8 @@ function currentFile(){
 class SiteHeader extends HTMLElement {
   connectedCallback(){
     const here = currentFile();
+    // pages without a sign-up block (founders, unsubscribe) send people to the home page one
+    const joinHref = document.querySelector("site-join") ? "#join" : "/#join";
     const links = NAV.map(n => {
       const active = n.href === here ? ' aria-current="page"' : '';
       return `<a href="${n.href}"${active}>${n.label}</a>`;
@@ -87,7 +90,7 @@ class SiteHeader extends HTMLElement {
           </button>
           <nav class="hdr-nav" id="primary-nav" aria-label="Primary">
             ${links}
-            <a class="hdr-cta" href="#join">Join the list</a>
+            <a class="hdr-cta" href="${joinHref}">Join the list</a>
           </nav>
         </div>
       </header>`;
@@ -256,18 +259,26 @@ class SiteFooter extends HTMLElement {
               <a href="/#join">Join the founding members list</a>
               ${findUs}
               <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram ${SITE.igHandle}</a>
+              <a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a>
               <a href="mailto:${SITE.email}">${SITE.email}</a>
             </nav>
           </div>
         </div>
         <div class="wrap ftr-bottom">
           <span>&copy; ${year} Lucky Shots Padel</span>
+          <div class="ftr-social">
+          <a class="ig" href="${SITE.facebook}" target="_blank" rel="noopener" aria-label="Lucky Shots Padel on Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2h-3a5 5 0 0 0-5 5v3H6v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>Facebook
+          </a>
           <a class="ig" href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="3" width="18" height="18" rx="5"/>
               <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
             </svg>${SITE.igHandle}
           </a>
+          </div>
         </div>
       </footer>`;
   }
