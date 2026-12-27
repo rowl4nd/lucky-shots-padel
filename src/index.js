@@ -524,20 +524,19 @@ function errorPage() {
 }
 
 /* ---------- email templates ---------- */
-// Brand palette, 27 Dec 2026: Dark Green base, Turf Green footer, Off-White for the
+// Brand palette, 27 Dec 2026: Dark Green base and footer, Off-White for the
 // reading band, Pale Yellow as accent only (never on Off-White). Outfit for type.
 // Trend Sans One is a licensed font and is deliberately NOT embedded in email, so labels
 // use Outfit 600 in wide-spaced caps. Images: /assets/logo-social-2027.png and
 // /assets/script-list.png (older logo files stay for emails already sent).
 
 const GREEN = '#0E402D';
-const TURF = '#3C6E47';
 const OFFWHITE = '#FDFAF1';
 const YELLOW = '#F7F38E';
 const FONT = "'Outfit','Helvetica Neue',Helvetica,Arial,sans-serif";
 
 // Shared layout for every email: green band (logo, label, rule, headline with the
-// script word), Off-White band (copy and a button), Turf Green footer.
+// script word), Off-White band (copy and a button), Dark Green footer.
 function emailShell({ title, preheader, eyebrow, headlineTop, subhead, paragraphs, closing, button, footerLines }) {
   const para = (text) => `
     <tr><td align="left" style="padding:0 0 16px;font-family:${FONT};font-size:17px;line-height:1.6;font-weight:300;color:${GREEN};">
@@ -612,8 +611,8 @@ ${paragraphs.map(para).join('')}
 </td></tr>
 </table>
 
-<!-- Band 3: Turf Green. Footer -->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${TURF}" style="background:${TURF};">
+<!-- Band 3: Dark Green. Footer -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${GREEN}" style="background:${GREEN};">
 <tr><td align="center" style="padding:32px 24px 40px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
     <tr><td align="left" style="padding:0 0 6px;font-family:${FONT};font-size:12px;line-height:1.6;font-weight:300;color:${OFFWHITE};">

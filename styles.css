@@ -13,7 +13,7 @@
 
    Four colours, each with one job:
      Dark Green   #0E402D  main background, photo fades, text on Off-White
-     Turf Green   #3C6E47  used sparingly: the footer band only
+     Turf Green   #3C6E47  footer only, always as turf: texture + court lines
      Off-White    #FDFAF1  calm reading sections, headlines on dark
      Pale Yellow  #F7F38E  ACCENT ONLY: buttons, chips, script words,
                            eyebrows, numbers, small highlights
@@ -497,7 +497,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
    ============================================================ */
 /* the footer is a piece of court: turf texture with a painted service line and
    centre line meeting in a T. The lines sit in the gaps, never behind text. */
-.ftr{ position:relative; overflow:hidden; background:var(--turf) url("assets/turf.webp") 0 0/320px 320px; color:var(--offwhite); --court-line:6px; --court-gap:clamp(3.5rem,6vw,6rem); }
+.ftr{ position:relative; overflow:hidden; background:var(--turf) url("assets/turf.webp") 0 0/320px 320px; color:var(--offwhite); --court-line:9px; --court-gap:clamp(3.5rem,6vw,6rem); }
 .ftr-top > div{ position:relative; }
 .ftr-top > div:nth-child(2)::before, .ftr-bottom::before, .ftr-logo::after{ content:""; position:absolute; background:var(--offwhite); pointer-events:none; }
 .ftr-top > div:nth-child(2)::before{ /* centre line, running just past the service line as on a real court */
@@ -507,7 +507,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 .ftr-logo::after{ display:none; }
 .ftr-top{ display:grid; grid-template-columns:1.3fr .8fr 1.2fr; gap:var(--court-gap); padding-block:clamp(3.5rem,7vw,5.5rem) 3.5rem; }
 @media (max-width:780px){
-  .ftr{ --court-line:5px; --court-gap:2.6rem; }
+  .ftr{ --court-line:7px; --court-gap:2.6rem; }
   .ftr-top{ grid-template-columns:auto minmax(0,1fr); row-gap:5rem; padding-bottom:3rem; }
   .ftr-logo{ grid-column:1 / -1; }
   .ftr-logo::after{ display:block; height:var(--court-line); width:100vw; left:50%; transform:translateX(-50%); bottom:-2.5rem; } /* service line */
@@ -526,7 +526,9 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 .ftr-links a{ color:var(--offwhite); width:fit-content; transition:color .2s var(--ease); }
 .ftr-links a:hover{ text-decoration:underline; text-underline-offset:4px; }
 .ftr-bottom{ position:relative; padding-block:2.2rem 2rem; display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; justify-content:space-between; font-size:.9rem; color:var(--offwhite); }
+.ftr-social{ display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; }
 .ftr-bottom .ig{ display:inline-flex; align-items:center; gap:.5rem; color:var(--offwhite); }
+.ftr-bottom .ig:hover{ text-decoration:underline; text-underline-offset:4px; }
 .ftr-bottom .ig svg{ width:18px; height:18px; }
 @media (max-width:900px){ .ftr{ padding-bottom:5rem; } } /* room for the sticky button */
 
