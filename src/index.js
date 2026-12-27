@@ -442,7 +442,7 @@ function sitePage(status, main, headOnly = false, title = 'Unsubscribe') {
   <meta name="robots" content="noindex" />
   <meta name="referrer" content="no-referrer" />
   <title>${title} | Lucky Shots Padel</title>
-  <meta name="theme-color" content="#002813" />
+  <meta name="theme-color" content="#0E402D" />
   <link rel="icon" href="/assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -524,20 +524,20 @@ function errorPage() {
 }
 
 /* ---------- email templates ---------- */
-// Brand palette, 19 Nov 2026: Dark Green base, Forest Slate footer, Off-White for the
+// Brand palette, 27 Dec 2026: Dark Green base, Turf Green footer, Off-White for the
 // reading band, Pale Yellow as accent only (never on Off-White). Outfit for type.
 // Trend Sans One is a licensed font and is deliberately NOT embedded in email, so labels
-// use Outfit 600 in wide-spaced caps. Images: /assets/logo-social-yellow-offwhite.png and
-// /assets/script-list.png (the lime files stay for emails already sent).
+// use Outfit 600 in wide-spaced caps. Images: /assets/logo-social-2027.png and
+// /assets/script-list.png (older logo files stay for emails already sent).
 
-const GREEN = '#002813';
-const SLATE = '#0E1D17';
-const OFFWHITE = '#F6F3EC';
+const GREEN = '#0E402D';
+const TURF = '#3C6E47';
+const OFFWHITE = '#FDFAF1';
 const YELLOW = '#F7F38E';
 const FONT = "'Outfit','Helvetica Neue',Helvetica,Arial,sans-serif";
 
 // Shared layout for every email: green band (logo, label, rule, headline with the
-// script word), yellow band (copy and a button), green footer.
+// script word), Off-White band (copy and a button), Turf Green footer.
 function emailShell({ title, preheader, eyebrow, headlineTop, subhead, paragraphs, closing, button, footerLines }) {
   const para = (text) => `
     <tr><td align="left" style="padding:0 0 16px;font-family:${FONT};font-size:17px;line-height:1.6;font-weight:300;color:${GREEN};">
@@ -563,7 +563,7 @@ function emailShell({ title, preheader, eyebrow, headlineTop, subhead, paragraph
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
 
     <tr><td align="left" style="padding:0 0 44px;">
-      <img src="${SITE}/assets/logo-social-yellow-offwhite.png" alt="Lucky Shots Padel and Social Club" width="300" style="display:block;border:0;width:300px;max-width:100%;height:auto;">
+      <img src="${SITE}/assets/logo-social-2027.png" alt="Lucky Shots Padel and Social Club" width="300" style="display:block;border:0;width:300px;max-width:100%;height:auto;">
     </td></tr>
 
     <tr><td align="left" style="padding:0 0 14px;font-family:${FONT};font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:${YELLOW};">
@@ -612,12 +612,12 @@ ${paragraphs.map(para).join('')}
 </td></tr>
 </table>
 
-<!-- Band 3: Forest Slate. Footer -->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${SLATE}" style="background:${SLATE};">
+<!-- Band 3: Turf Green. Footer -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${TURF}" style="background:${TURF};">
 <tr><td align="center" style="padding:32px 24px 40px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
     <tr><td align="left" style="padding:0 0 6px;font-family:${FONT};font-size:12px;line-height:1.6;font-weight:300;color:${OFFWHITE};">
-      Lucky Shots Padel &middot; <a href="${SITE}" style="color:${YELLOW};text-decoration:underline;">luckyshots.co.uk</a>
+      Lucky Shots Padel &middot; <a href="${SITE}" style="color:${OFFWHITE};text-decoration:underline;">luckyshots.co.uk</a>
     </td></tr>
     <tr><td align="left" style="font-family:${FONT};font-size:12px;line-height:1.6;font-weight:300;color:${OFFWHITE};">
       ${footerLines}
@@ -644,7 +644,7 @@ function welcomeHtml(unsubUrl, firstName = '') {
     closing: 'Stay tuned&hellip;',
     button: { label: 'See founding membership', href: `${SITE}/founders` },
     footerLines: `You&rsquo;re receiving this because you signed up on our website.
-      <a href="${unsubUrl}" style="color:${YELLOW};text-decoration:underline;">Unsubscribe</a>`,
+      <a href="${unsubUrl}" style="color:${OFFWHITE};text-decoration:underline;">Unsubscribe</a>`,
   });
 }
 

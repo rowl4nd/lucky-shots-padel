@@ -9,18 +9,17 @@
 }
 
 /* ============================================================
-   LUCKY SHOTS PADEL: shared stylesheet (brand palette, 19 Nov 2026)
+   LUCKY SHOTS PADEL: shared stylesheet (brand palette, 27 Dec 2026)
 
    Four colours, each with one job:
-     Dark Green   #002813  main background, text on Off-White
-     Forest Slate #0E1D17  depth only: footer, bottom of photo fades,
-                           the occasional feature band
-     Off-White    #F6F3EC  calm reading sections, headlines on dark
+     Dark Green   #0E402D  main background, photo fades, text on Off-White
+     Turf Green   #3C6E47  used sparingly: the footer band only
+     Off-White    #FDFAF1  calm reading sections, headlines on dark
      Pale Yellow  #F7F38E  ACCENT ONLY: buttons, chips, script words,
                            eyebrows, numbers, small highlights
 
    Yellow rules:
-     - Yellow goes on the dark colours only. Yellow on Off-White is
+     - Yellow goes on Dark Green. Yellow on Off-White is
        unreadable (contrast about 1:1), so never put yellow on, or
        right next to, an Off-White band.
      - No yellow background bigger than a button or chip.
@@ -31,17 +30,17 @@
    labels, Outfit 400 for body copy.
    ============================================================ */
 :root{
-  --ink:#002813;          /* Dark Green: main */
-  --deep:#0E1D17;         /* Forest Slate: depth only */
-  --offwhite:#F6F3EC;         /* Off-White: reading sections */
+  --ink:#0E402D;          /* Dark Green: main */
+  --turf:#3C6E47;         /* Turf Green: footer band only, use sparingly */
+  --offwhite:#FDFAF1;         /* Off-White: reading sections */
   --yellow:#F7F38E;         /* Pale Yellow: accent only */
-  --lift:#063A20;         /* card surface on Dark Green */
+  --lift:#1C4B39;         /* card surface: Dark Green with 6% Off-White */
   --white:#ffffff;
 
-  --on-dark:rgba(246,243,236,.86);   /* body copy on dark */
-  --on-mist:rgba(0,40,19,.82);       /* body copy on Off-White */
-  --line-dark:rgba(246,243,236,.14);
-  --line-mist:rgba(0,40,19,.16);
+  --on-dark:rgba(253,250,241,.86);   /* body copy on dark */
+  --on-mist:rgba(14,64,45,.82);       /* body copy on Off-White */
+  --line-dark:rgba(253,250,241,.14);
+  --line-mist:rgba(14,64,45,.16);
 
   --g:var(--ink);
   --y:var(--yellow);
@@ -84,10 +83,10 @@ h1,h2,h3,h4,p{ margin:0; }
 /* ---------- bands (each section reads like one slide) ---------- */
 .band{ position:relative; padding-block:clamp(4.5rem,11vw,9rem); overflow:hidden; }
 .band-dark, .band-green{ background:var(--ink); color:var(--offwhite); }
-.band-deep{ background:var(--deep); color:var(--offwhite); }
+.band-deep{ background:var(--ink); color:var(--offwhite); }
 .band-mist, .band-yellow{ background:var(--offwhite); color:var(--ink); }
 .band-tight{ padding-block:clamp(3rem,7vw,5.5rem); }
-.band-dark + .band-dark{ border-top:1px solid var(--line-dark); }
+.band-dark + .band-dark, .band-dark + .band-deep, .band-deep + .band-dark{ border-top:1px solid var(--line-dark); }
 
 /* accents: yellow on dark, Dark Green on Off-White */
 .band-dark .eyebrow, .band-deep .eyebrow, .page-hero .eyebrow, .hero .eyebrow,
@@ -145,7 +144,7 @@ h1,h2,h3,h4,p{ margin:0; }
 .btn-lime, .btn-yellow{ background:var(--yellow); color:var(--ink); }
 .btn-lime:hover, .btn-yellow:hover{ background:var(--offwhite); }
 .btn-ink, .btn-green{ background:var(--ink); color:var(--yellow); }
-.btn-ink:hover, .btn-green:hover{ background:var(--deep); }
+.btn-ink:hover, .btn-green:hover{ background:var(--lift); }
 .btn-line{ border-color:currentColor; color:inherit; background:transparent; }
 .band-dark .btn-line:hover, .band-deep .btn-line:hover, .hero .btn-line:hover, .page-hero .btn-line:hover{ background:var(--offwhite); color:var(--ink); border-color:var(--offwhite); }
 .band-mist .btn-line:hover{ background:var(--ink); color:var(--offwhite); border-color:var(--ink); }
@@ -213,7 +212,7 @@ body[data-stage="live"] .stage-live, body[data-stage="live"] .stage-approved{ di
 .hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
 .hero::before{
   content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(180deg, rgba(0,40,19,.72) 0%, rgba(0,40,19,.15) 26%, rgba(0,40,19,.22) 45%, rgba(0,40,19,.9) 78%, #002813 100%);
+  background:linear-gradient(180deg, rgba(14,64,45,.72) 0%, rgba(14,64,45,.15) 26%, rgba(14,64,45,.22) 45%, rgba(14,64,45,.9) 78%, #0E402D 100%);
 }
 .hero-inner{ position:relative; z-index:2; }
 .hero .chip{ margin-bottom:1.6rem; }
@@ -265,7 +264,7 @@ a.card:hover{ transform:translateY(-6px); border-color:var(--yellow); }
   -webkit-mask:url("assets/lucky_shots_clover.svg") center/contain no-repeat; mask:url("assets/lucky_shots_clover.svg") center/contain no-repeat;
 }
 .card-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
-.card-media::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(0,40,19,.55)); }
+.card-media::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(14,64,45,.55)); }
 a.card:hover .card-media img{ transform:scale(1.04); }
 .card-body{ padding:clamp(1.4rem,2.6vw,2.1rem); display:flex; flex-direction:column; gap:.7rem; flex:1; }
 .card .count{ color:var(--yellow); }
@@ -317,7 +316,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 }
 .progress li:last-child::before{ display:none; }
 .progress li.done::before{ background:var(--yellow); }
-.progress .dot{ position:relative; z-index:1; display:block; width:28px; height:28px; border-radius:50%; border:2px solid var(--line-dark); background:var(--deep); }
+.progress .dot{ position:relative; z-index:1; display:block; width:28px; height:28px; border-radius:50%; border:2px solid var(--line-dark); background:var(--ink); }
 .progress .done .dot{ background:var(--yellow); border-color:var(--yellow); }
 .progress .done .dot::after{ content:""; position:absolute; left:8px; top:4px; width:7px; height:12px; border:solid var(--ink); border-width:0 3px 3px 0; transform:rotate(45deg); }
 .progress .now .dot{ border-color:var(--yellow); }
@@ -372,8 +371,8 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
   flex:1 1 200px; min-width:0; font-family:var(--f-body); font-size:1.05rem; font-weight:400;
   color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:999px; padding:1rem 1.4rem;
 }
-.mc-form input::placeholder{ color:rgba(0,40,19,.5); }
-.mc-form input:focus{ outline:none; box-shadow:0 0 0 4px rgba(0,40,19,.2); }
+.mc-form input::placeholder{ color:rgba(14,64,45,.65); }
+.mc-form input:focus{ outline:none; box-shadow:0 0 0 4px rgba(14,64,45,.2); }
 .mc-interests{ border:0; margin:1.3rem 0 0; padding:0; }
 .mc-interests legend{ padding:0; margin-bottom:.7rem; font-family:var(--f-display); font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; }
 .pills{ display:flex; flex-wrap:wrap; gap:.5rem; }
@@ -414,12 +413,12 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 .week{ display:grid; grid-template-columns:repeat(7,1fr); gap:.6rem; margin-top:clamp(2.5rem,5vw,4rem); }
 .day{ border-radius:16px; background:var(--lift); border:1px solid var(--line-dark); padding:1rem .9rem 1.1rem; display:flex; flex-direction:column; gap:.6rem; min-height:220px; }
 .day h3{ font-family:var(--f-display); font-weight:normal; font-size:.8rem; letter-spacing:.22em; text-transform:uppercase; color:var(--yellow); }
-.slot{ border-radius:10px; padding:.55rem .65rem; background:rgba(246,243,236,.06); }
+.slot{ border-radius:10px; padding:.55rem .65rem; background:rgba(253,250,241,.06); }
 .slot b{ display:block; font-weight:600; color:var(--offwhite); font-size:.98rem; line-height:1.25; }
 .slot small{ display:block; color:var(--on-dark); font-size:.86rem; margin-top:.15rem; }
 .slot.coach{ box-shadow:inset 3px 0 0 var(--yellow); }
 .week-key{ display:flex; flex-wrap:wrap; gap:1.4rem; margin-top:1.4rem; font-size:.95rem; color:var(--on-dark); }
-.week-key span::before{ content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:.5rem; vertical-align:-1px; background:rgba(246,243,236,.18); }
+.week-key span::before{ content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:.5rem; vertical-align:-1px; background:rgba(253,250,241,.18); }
 .week-key .k-coach::before{ background:var(--yellow); }
 @media (max-width:1000px){ .week{ grid-template-columns:repeat(4,1fr); } }
 @media (max-width:640px){
@@ -456,7 +455,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 @media (max-width:860px){ .founder{ grid-template-columns:1fr; } }
 .member-card{
   position:relative; aspect-ratio:1.586; max-width:520px; width:100%; border-radius:26px; overflow:hidden;
-  background:radial-gradient(120% 140% at 0% 0%, #0b4d2a 0%, var(--ink) 55%, var(--deep) 100%);
+  background:radial-gradient(120% 140% at 0% 0%, var(--lift) 0%, var(--ink) 60%);
   border:1px solid var(--line-dark); box-shadow:0 30px 60px -25px rgba(0,0,0,.6);
   padding:clamp(1.4rem,3.5vw,2.2rem); display:flex; flex-direction:column; justify-content:space-between;
   transform:rotate(-3deg); transition:transform .6s var(--ease);
@@ -484,7 +483,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 .sticky-cta{
   position:fixed; left:0; right:0; bottom:0; z-index:90; display:none;
   padding:.7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom));
-  background:rgba(14,29,23,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  background:rgba(14,64,45,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
   border-top:1px solid var(--line-dark);
   transform:translateY(110%); transition:transform .35s var(--ease);
 }
@@ -496,21 +495,21 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 /* ============================================================
    FOOTER
    ============================================================ */
-.ftr{ background:var(--deep); color:var(--offwhite); }
+.ftr{ background:var(--turf); color:var(--offwhite); --line-dark:rgba(253,250,241,.28); }
 .ftr-top{ display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:2.5rem; padding-block:clamp(3.5rem,7vw,5.5rem) 3rem; }
 @media (max-width:780px){ .ftr-top{ grid-template-columns:1fr; gap:2.4rem; } }
 .ftr-logo-mark{
-  display:block; width:200px; aspect-ratio:582/272; margin-bottom:1.4rem; background:var(--yellow);
+  display:block; width:200px; aspect-ratio:582/272; margin-bottom:1.4rem; background:var(--offwhite);
   -webkit-mask:url("assets/lucky_shots_cream.svg") left center/contain no-repeat; mask:url("assets/lucky_shots_cream.svg") left center/contain no-repeat;
 }
-.ftr-logo p{ color:var(--on-dark); max-width:34ch; }
-.ftr-croeso{ display:block; margin-top:1rem; font-family:var(--f-script); font-size:1.7rem; color:var(--yellow); }
-.ftr h4{ font-family:var(--f-display); font-weight:normal; font-size:.8rem; letter-spacing:.22em; text-transform:uppercase; margin-bottom:1.1rem; color:var(--yellow); }
+.ftr-logo p{ color:var(--offwhite); max-width:34ch; }
+.ftr-croeso{ display:block; margin-top:1rem; font-family:var(--f-script); font-size:1.7rem; color:var(--offwhite); }
+.ftr h4{ font-family:var(--f-display); font-weight:normal; font-size:.8rem; letter-spacing:.22em; text-transform:uppercase; margin-bottom:1.1rem; color:var(--offwhite); }
 .ftr-links{ display:flex; flex-direction:column; gap:.7rem; }
-.ftr-links a{ color:var(--on-dark); width:fit-content; transition:color .2s var(--ease); }
-.ftr-links a:hover{ color:var(--yellow); }
-.ftr-bottom{ border-top:1px solid var(--line-dark); padding-block:1.5rem 2rem; display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; justify-content:space-between; font-size:.9rem; color:var(--on-dark); }
-.ftr-bottom .ig{ display:inline-flex; align-items:center; gap:.5rem; color:var(--yellow); }
+.ftr-links a{ color:var(--offwhite); width:fit-content; transition:color .2s var(--ease); }
+.ftr-links a:hover{ text-decoration:underline; text-underline-offset:4px; }
+.ftr-bottom{ border-top:1px solid var(--line-dark); padding-block:1.5rem 2rem; display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; justify-content:space-between; font-size:.9rem; color:var(--offwhite); }
+.ftr-bottom .ig{ display:inline-flex; align-items:center; gap:.5rem; color:var(--offwhite); }
 .ftr-bottom .ig svg{ width:18px; height:18px; }
 @media (max-width:900px){ .ftr{ padding-bottom:5rem; } } /* room for the sticky button */
 
@@ -536,7 +535,7 @@ a.card:hover .card-link::after{ transform:translateX(5px); }
 
 /* ---------- FAQ (Padel page) ---------- */
 .faq{ margin-top:clamp(2rem,4vw,3rem); border-top:2px solid currentColor; max-width:62rem; }
-.faq details{ border-bottom:1px solid rgba(0,40,19,.18); }
+.faq details{ border-bottom:1px solid rgba(14,64,45,.18); }
 .faq summary{
   list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1.2rem;
   padding:1.25rem 0; font-weight:600; font-size:clamp(1.1rem,1.8vw,1.35rem); line-height:1.3;
